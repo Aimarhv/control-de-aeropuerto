@@ -19,10 +19,28 @@ public static class Loc
     static int lang = -1;
     public static int Lang
     {
-        get { if (lang < 0) lang = Mathf.Clamp(PlayerPrefs.GetInt("idioma", ES), ES, AR); return lang; }
+        get { if (lang < 0) lang = Mathf.Clamp(PlayerPrefs.GetInt("idioma", Default()), ES, AR); return lang; }
         set { lang = Mathf.Clamp(value, ES, AR); PlayerPrefs.SetInt("idioma", lang); PlayerPrefs.Save(); }
     }
     public static bool Arabic => Lang == AR;
+
+    // Idioma la primera vez que se abre el juego (antes de elegir ninguno).
+    // En PC: español. En la versión web (CrazyGames/itch.io) se usa el idioma
+    // del navegador y, si no es uno de los nuestros, inglés (lo pide CrazyGames).
+    static int Default()
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        switch (Application.systemLanguage)
+        {
+            case SystemLanguage.Spanish: return ES;
+            case SystemLanguage.Basque: return EU;
+            case SystemLanguage.Arabic: return AR;
+            default: return EN;
+        }
+#else
+        return ES;
+#endif
+    }
 
     // El texto en el idioma elegido (si falta en la tabla, sale en español)
     public static string T(string es)
@@ -105,3 +123,4 @@ public static class Loc
         }
     }
 }
+
