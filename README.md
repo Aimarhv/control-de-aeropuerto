@@ -78,9 +78,10 @@ Eres el agente de la ventanilla: revisas los papeles de cada pasajero, pasas su 
 
 | | |
 |---|---|
-| ![Ventanilla con los documentos](docs/capturas/03_captura_133747.jpg) | ![Escáner de rayos X](docs/capturas/05_captura_133806.jpg) |
-| ![Carta del día en el móvil](docs/capturas/02_captura_133739.jpg) | ![Puesto del escáner](docs/capturas/07_captura_133817.jpg) |
-| ![Llegada a la terminal](docs/capturas/01_captura_133727.jpg) | ![Recogida del equipaje](docs/capturas/04_captura_133756.jpg) |
+| ![Menú principal](docs/capturas/01_menu.jpg) | ![Carta del día en el móvil](docs/capturas/02_carta_del_dia.jpg) |
+| ![Ventanilla con los documentos](docs/capturas/03_ventanilla.jpg) | ![Modo inspeccionar](docs/capturas/04_inspeccionar.jpg) |
+| ![Escáner de rayos X](docs/capturas/05_escaner_rayos_x.jpg) | ![Logros](docs/capturas/07_logros.jpg) |
+| ![Pasajero en la ventanilla](docs/capturas/06_pasajero.jpg) | ![En euskera](docs/capturas/08_euskera.jpg) |
 
 ---
 
