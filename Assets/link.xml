@@ -1,0 +1,10 @@
+<!-- Evita que la compilacion para navegador (WebGL) quite clases que el juego usa al crear piezas por codigo
+     (GameObject.CreatePrimitive anade colisionadores aunque luego se borren). -->
+<linker>
+  <assembly fullname="UnityEngine.PhysicsModule">
+    <type fullname="UnityEngine.CapsuleCollider" preserve="all" />
+    <type fullname="UnityEngine.SphereCollider" preserve="all" />
+    <type fullname="UnityEngine.BoxCollider" preserve="all" />
+    <type fullname="UnityEngine.MeshCollider" preserve="all" />
+  </assembly>
+</linker>

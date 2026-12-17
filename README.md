@@ -10,7 +10,7 @@ Eres el agente de la ventanilla: revisas los papeles de cada pasajero, pasas su 
 | | |
 |---|---|
 | **Género** | Simulación / papeleo con decisiones |
-| **Plataforma** | Windows 10/11 (64 bits) |
+| **Plataforma** | Windows 10/11 (64 bits) y navegador (WebGL) |
 | **Motor** | Unity 6000.6.0f1 · Universal Render Pipeline · UI Toolkit · Input System |
 | **Idiomas** | Español, euskera, inglés y árabe |
 | **Duración** | 5 días (≈ 45–60 min) + modo infinito |
@@ -209,7 +209,10 @@ Si no pagas la comida, la calefacción o las medicinas, tu familia lo nota. Algu
 
 **La escena se monta sola:** `Assets/Editor/AutoBuilder.cs` construye la terminal, la cabina, el escáner, los pasajeros, las luces y la interfaz cada vez que cambia su número de versión (`Version`). No hace falta colocar nada a mano.
 
-**Compilar:** menú **Mi juego → Compilar el juego (.exe)**. El juego sale en la carpeta `Control de Aeropuerto/`.
+**Compilar:**
+- Windows: menú **Mi juego → Compilar el juego (.exe)**. Sale en `Control de Aeropuerto/`.
+- Navegador (CrazyGames): **Mi juego → Optimizar para navegador (WebGL)** y luego **Compilar para navegador (WebGL)**. Sale en `Web/Control de Aeropuerto/` (Brotli, unos 24 MB).
+- Navegador (itch.io): **Mi juego → Compilar para navegador (itch.io, gzip)**. Sale en `Web/itchio/`.
 
 **Atajos de pruebas (solo en el editor):** `F1`–`F5` en la carta del día saltan a ese día, `F7` mete una pistola en la maleta del pasajero actual, `F8` termina el día de golpe y `F12` hace una captura en alta resolución.
 
@@ -234,7 +237,7 @@ Los personajes y animaciones son de **[Mixamo](https://www.mixamo.com)** y **no 
 - **Interfaz:** UI Toolkit (`Control.uxml` + `Control.uss`), con el móvil como menú y transiciones animadas.
 - **Idiomas:** diccionario propio (`Textos.cs`, unas 500 frases) y `ArabicShaper.cs` para unir las letras árabes en los carteles 3D (`TextMesh`).
 - **Audio:** sonidos grabados (`Resources/Sonidos`) y sonidos sintetizados por código (`AirportAudio.cs`).
-- **Publicación:** `Branding.cs` pone nombre, versión, icono y ventana, y compila el `.exe`.
+- **Publicación:** `Branding.cs` pone nombre, versión, icono y ventana, y compila el `.exe` y la versión web. `OptimizarWeb.cs` deja la versión de navegador en unos 24 MB (mallas comprimidas, texturas *crunch* y calidad ligera) sin tocar la de Windows.
 
 ## 📂 Estructura del proyecto
 
@@ -267,7 +270,8 @@ Assets/
 │   ├── SceneContent.cs        Toda la terminal, la cabina, el escáner y la interfaz
 │   ├── ModelSetup.cs          Prepara los personajes de Mixamo
 │   ├── Texturas.cs            Texturas generadas por código
-│   ├── Branding.cs            Nombre, icono y compilación
+│   ├── Branding.cs            Nombre, icono y compilación (Windows y web)
+│   ├── OptimizarWeb.cs        Ajustes para que la versión web pese poco
 │   └── CapturaVista.cs        Capturas de la escena (depuración)
 ├── UI/                      Control.uxml, Control.uss y tema
 ├── Resources/               Sonidos y fuente árabe (Tajawal)

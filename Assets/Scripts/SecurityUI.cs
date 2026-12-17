@@ -92,6 +92,10 @@ public partial class SecurityUI : MonoBehaviour
         B("b-continuar", () => SecurityGame.Instance.SetPaused(false));
         B("b-reiniciar", () => SecurityGame.Instance.Restart());
         B("b-salir-pausa", () => SecurityGame.Instance.Quit());
+        // En el navegador no se puede "salir": se esconden los botones de SALIR
+        if (Ajustes.Web)
+            foreach (var n in new[] { "b-salir-inicio", "b-salir-final", "b-salir-pausa" })
+                root.Q(n)?.AddToClassList("oculto");
         B("b-controles", () => PauseView(1));             // en el movil: pantalla de controles
         B("b-controles-atras", () => PauseView(0));
         B("b-opciones-pausa", () => PauseView(2));
