@@ -5,6 +5,8 @@
 **Control de Aeropuerto** es un simulador en 3D del control de seguridad de un aeropuerto internacional, hecho en **Unity 6 (URP)**.
 Eres el agente de la ventanilla: revisas los papeles de cada pasajero, pasas su equipaje por el escáner de rayos X y decides quién vuela... mientras intentas que tu familia llegue a fin de mes.
 
+### 🎮 [Jugar en el navegador (itch.io)](https://aimar-heras.itch.io/control-de-aeropuerto)
+
 > Proyecto de **DAM 2** (Desarrollo de Aplicaciones Multiplataforma) · Autor: **Aimar** ([@Aimarhv](https://github.com/Aimarhv))
 
 | | |
@@ -42,7 +44,10 @@ Eres el agente de la ventanilla: revisas los papeles de cada pasajero, pasas su 
 
 ## 🎮 Descargar y jugar
 
-1. Ve a **[Releases](../../releases)** y descarga `Control de Aeropuerto (Windows).zip`.
+- **En el navegador:** juega directamente en **[itch.io](https://aimar-heras.itch.io/control-de-aeropuerto)**, sin descargar nada.
+- **Para Windows:**
+
+1. Descárgalo desde **[itch.io](https://aimar-heras.itch.io/control-de-aeropuerto)** o desde **[Releases](../../releases)**: `Control de Aeropuerto (Windows).zip`.
 2. Descomprímelo y abre **`Control de Aeropuerto.exe`**.
 3. Si Windows muestra *"Windows protegió su PC"*, pulsa **Más información → Ejecutar de todas formas** (pasa con los juegos indie sin firma digital).
 
