@@ -1,0 +1,21 @@
+SONIDOS DEL JUEGO - CREDITOS
+============================
+
+Grabaciones reales (de uso libre):
+- FilmCow Recorded SFX (uso libre, sin atribucion obligatoria): papeles, sello (golpe en la mesa), bandeja del escaner,
+  maleta, tos, teclado de la operadora, zumbido de la ventilacion, pasos lejanos.
+  https://filmcow.itch.io/filmcow-sfx
+- Kenney (CC0): pasos en suelo de piedra (Impact Sounds) y clic de los botones (UI Audio).
+  https://kenney.nl
+
+Voces (murmullo de la gente y avisos de megafonia), generadas con Piper TTS (https://github.com/rhasspy/piper)
+con estas voces:
+- es "carlfm" - dataset de dominio publico (carlfm01/my-speech-datasets) - megafonia en español y murmullo
+- es "mls_10246" y "mls_9972" - Multilingual LibriSpeech, CC BY 4.0 - murmullo
+- de "thorsten" - CC0 - murmullo
+- fr "siwis" - CC BY 4.0 - murmullo
+- en-gb "southern_english_female" - CC BY-SA 4.0 - megafonia en ingles y murmullo
+Las voces se han mezclado, filtrado y pasado por una reverberacion de sala grande.
+
+Sonidos hechos por codigo: ding-dong de megafonia, pitidos del arco, acierto/error, musica,
+motores del avion.

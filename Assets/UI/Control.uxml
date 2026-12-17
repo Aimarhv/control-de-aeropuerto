@@ -1,0 +1,541 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- Interfaz del control de seguridad. Los estilos estan en Control.uss -->
+    <Style src="Control.uss" />
+    <ui:VisualElement name="raiz" class="raiz">
+
+        <!-- ================= HUD de la cabina ================= -->
+        <ui:VisualElement name="hud" class="hud oculto">
+
+            <!-- Barra de arriba -->
+            <ui:VisualElement class="barra">
+                <ui:VisualElement class="barra-grupo">
+                    <ui:Label text="CONTROL · TERMINAL A" class="barra-marca" />
+                    <ui:Label name="dia-label" text="DÍA 1" class="barra-chip" />
+                    <ui:Label name="turno" text="MAÑANA" class="barra-chip barra-chip--turno" />
+                    <ui:Label name="ahorros" text="AHORROS 20 €" class="barra-chip barra-chip--dinero" />
+                    <ui:Label name="fecha" text="25/11/2026" class="inspeccionable barra-chip barra-chip--fecha" />
+                </ui:VisualElement>
+                <ui:VisualElement class="barra-grupo">
+                    <ui:Label name="racha" text="RACHA x3" class="barra-chip barra-chip--racha oculto" />
+                    <ui:Label name="inspeccion" text="INSPECCIÓN · 3" class="barra-chip barra-chip--inspeccion oculto" />
+                    <ui:Label name="contador" text="PASAJERO 1 / 7" class="barra-texto" />
+                    <ui:VisualElement class="errores">
+                        <ui:Label text="ERRORES" class="errores-texto" />
+                        <ui:VisualElement name="err0" class="error-punto" />
+                        <ui:VisualElement name="err1" class="error-punto" />
+                        <ui:VisualElement name="err2" class="error-punto" />
+                    </ui:VisualElement>
+                    <ui:Label name="reloj" text="06:00" class="barra-reloj" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Bocadillo del pasajero -->
+            <ui:VisualElement class="fila-bocadillo" picking-mode="Ignore">
+                <ui:VisualElement name="bocadillo" class="bocadillo" picking-mode="Ignore">
+                    <ui:Label name="frase" text="Buenos dias." class="bocadillo-texto" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Preguntas al pasajero -->
+            <ui:VisualElement class="fila-preguntas" picking-mode="Ignore">
+                <ui:VisualElement name="preguntas" class="preguntas oculto">
+                    <ui:Button name="p0" text="1 · ¿Fecha de nacimiento?" class="pregunta" />
+                    <ui:Button name="p1" text="2 · ¿A dónde viaja?" class="pregunta" />
+                    <ui:Button name="p2" text="3 · ¿Motivo del viaje?" class="pregunta" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Normas del dia (portapapeles) -->
+            <ui:VisualElement class="normas">
+                <ui:VisualElement class="normas-pinza" />
+                <ui:Label text="NORMAS DE HOY" class="normas-titulo" />
+                <ui:VisualElement name="lista-normas" class="normas-lista" />
+                <ui:Label text="SALIDAS DE HOY" class="normas-titulo normas-titulo--vuelos" />
+                <ui:VisualElement name="lista-vuelos" class="inspeccionable normas-lista" />
+                <ui:VisualElement name="cartel" class="cartel inspeccionable oculto">
+                    <ui:Label text="SE BUSCA" class="cartel-titulo" />
+                    <ui:VisualElement class="cartel-fila">
+                        <ui:VisualElement name="cartel-foto" class="cartel-foto">
+                            <ui:Label name="cartel-sin-foto" text="?" class="cartel-sin-foto" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="cartel-datos">
+                            <ui:Label name="cartel-nombre" text="NOMBRE" class="cartel-nombre" />
+                            <ui:Label text="Peligroso. Si aparece: DETENER." class="cartel-nota" />
+                            <ui:Label text="Recompensa: 30 €" class="cartel-recompensa" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Documentos sobre la mesa -->
+            <ui:VisualElement class="mesa">
+
+                <!-- DNI -->
+                <ui:VisualElement name="dni" class="doc dni doc--fuera">
+                    <ui:VisualElement class="dni-cabecera">
+                        <ui:Label text="DOCUMENTO NACIONAL DE IDENTIDAD" class="dni-cabecera-texto" />
+                        <ui:Label name="dni-pais" text="ESPAÑA" class="inspeccionable dni-pais" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dni-cuerpo">
+                        <!-- Foto dibujada con cajas -->
+                        <ui:VisualElement name="foto" class="inspeccionable foto">
+                            <ui:VisualElement name="foto-pelo-largo" class="foto-pelo-largo" />
+                            <ui:VisualElement name="foto-hombros" class="foto-hombros" />
+                            <ui:VisualElement name="foto-cuello" class="foto-cuello" />
+                            <ui:VisualElement name="foto-cara" class="foto-cara">
+                                <ui:VisualElement class="foto-ojo foto-ojo--izq" />
+                                <ui:VisualElement class="foto-ojo foto-ojo--der" />
+                                <ui:VisualElement name="foto-barba" class="foto-barba" />
+                                <ui:VisualElement class="foto-boca" />
+                                <ui:VisualElement name="foto-gafas" class="foto-gafas">
+                                    <ui:VisualElement class="foto-lente" />
+                                    <ui:VisualElement class="foto-puente" />
+                                    <ui:VisualElement class="foto-lente" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement name="foto-pelo" class="foto-pelo" />
+                        </ui:VisualElement>
+                        <!-- Datos -->
+                        <ui:VisualElement class="dni-datos">
+                            <ui:Label text="APELLIDOS" class="campo" />
+                            <ui:Label name="d-apellidos" text="GARCIA LOPEZ" class="inspeccionable valor" />
+                            <ui:Label text="NOMBRE" class="campo" />
+                            <ui:Label name="d-nombre" text="LUCIA" class="inspeccionable valor" />
+                            <ui:VisualElement class="dni-fila">
+                                <ui:VisualElement class="dni-col">
+                                    <ui:Label text="SEXO" class="campo" />
+                                    <ui:Label name="d-sexo" text="M" class="valor" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="dni-col">
+                                    <ui:Label text="NACIMIENTO" class="campo" />
+                                    <ui:Label name="d-nacimiento" text="01/01/1990" class="valor" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:Label text="VÁLIDO HASTA" class="campo" />
+                            <ui:Label name="d-caduca" text="01/01/2030" class="inspeccionable valor valor--fuerte" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dni-pie">
+                        <ui:Label text="DNI" class="dni-pie-campo" />
+                        <ui:Label name="d-num" text="12345678Z" class="inspeccionable dni-num" />
+                    </ui:VisualElement>
+                    <ui:Label name="sello" text="APROBADO" class="sello" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <!-- Tarjeta de embarque -->
+                <ui:VisualElement name="tarjeta" class="doc tarjeta doc--fuera">
+                    <ui:VisualElement class="tarjeta-cabecera">
+                        <ui:Label text="SKYLINE AIRWAYS" class="tarjeta-aerolinea" />
+                        <ui:Label text="TARJETA DE EMBARQUE" class="tarjeta-tipo" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="tarjeta-cuerpo">
+                        <ui:VisualElement class="tarjeta-izq">
+                            <ui:Label text="PASAJERO" class="campo campo--oscuro" />
+                            <ui:Label name="t-nombre" text="GARCIA/LUCIA" class="inspeccionable tvalor tvalor--grande" />
+                            <ui:VisualElement class="tarjeta-fila">
+                                <ui:VisualElement class="tarjeta-col">
+                                    <ui:Label text="VUELO" class="campo campo--oscuro" />
+                                    <ui:Label name="t-vuelo" text="SL 2041" class="inspeccionable tvalor" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="tarjeta-col">
+                                    <ui:Label text="DESTINO" class="campo campo--oscuro" />
+                                    <ui:Label name="t-destino" text="ROMA" class="tvalor" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="tarjeta-fila">
+                                <ui:VisualElement class="tarjeta-col">
+                                    <ui:Label text="FECHA" class="campo campo--oscuro" />
+                                    <ui:Label name="t-fecha" text="25/11/2026" class="inspeccionable tvalor" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="tarjeta-col tarjeta-col--peq">
+                                    <ui:Label text="PUERTA" class="campo campo--oscuro" />
+                                    <ui:Label name="t-puerta" text="A4" class="tvalor" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="tarjeta-col tarjeta-col--peq">
+                                    <ui:Label text="ASIENTO" class="campo campo--oscuro" />
+                                    <ui:Label name="t-asiento" text="12C" class="tvalor" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="tarjeta-corte" />
+                        <ui:VisualElement class="tarjeta-der">
+                            <ui:Label text="EMBARQUE" class="campo campo--oscuro" />
+                            <ui:Label name="t-vuelo2" text="SL 2041" class="tvalor" />
+                            <ui:VisualElement name="codigo" class="codigo" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Columna derecha: escaner de equipaje y visado -->
+            <ui:VisualElement class="panel-derecho" picking-mode="Ignore">
+                <ui:VisualElement name="rayos" class="rayos panel--fuera">
+                    <ui:VisualElement class="rayos-cabecera" picking-mode="Ignore">
+                        <ui:Label text="ESCÁNER DE EQUIPAJE · RX-2" class="rayos-titulo" picking-mode="Ignore" />
+                        <ui:Label name="rayos-estado" text="ESCANEANDO..." class="rayos-estado" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="rayos-pantalla" class="rayos-pantalla inspeccionable">
+                        <ui:VisualElement name="rayos-maleta" class="rayos-maleta" picking-mode="Ignore" />
+                        <ui:VisualElement name="rayos-linea" class="rayos-linea" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label text="Naranja: orgánico · Azul: metal · Verde: plástico" class="rayos-leyenda" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="visa" class="doc visa panel--fuera">
+                    <ui:VisualElement class="visa-cabecera">
+                        <ui:Label text="VISADO DE ENTRADA" class="visa-titulo" />
+                        <ui:Label text="TIPO C · TURISMO" class="visa-tipo" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="visa-cuerpo">
+                        <ui:Label text="TITULAR" class="campo" />
+                        <ui:Label name="v-titular" text="NOMBRE APELLIDO" class="valor" />
+                        <ui:VisualElement class="dni-fila">
+                            <ui:VisualElement class="dni-col">
+                                <ui:Label text="NACIONALIDAD" class="campo" />
+                                <ui:Label name="v-pais" text="FRANCIA" class="valor" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="dni-col">
+                                <ui:Label text="VÁLIDO HASTA" class="campo" />
+                                <ui:Label name="v-caduca" text="01/01/2027" class="inspeccionable valor valor--fuerte" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="visa-holograma" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Tutorial del primer pasajero -->
+
+
+            <!-- Botones de decision -->
+            <ui:VisualElement name="botones" class="botones">
+                <ui:Button name="b-preguntar" class="decision decision--preguntar">
+                    <ui:Label text="PREGUNTAR" class="decision-texto decision-texto--peq" picking-mode="Ignore" />
+                    <ui:Label text="Q" class="decision-tecla" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="b-inspeccionar" class="decision decision--lupa">
+                    <ui:Label text="INSPECCIONAR" class="decision-texto decision-texto--peq" picking-mode="Ignore" />
+                    <ui:Label text="ESP" name="tecla-espacio" class="decision-tecla decision-tecla--ancha" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="b-aprobar" class="decision decision--si">
+                    <ui:Label text="APROBAR" class="decision-texto" picking-mode="Ignore" />
+                    <ui:Label text="A" class="decision-tecla" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="b-denegar" class="decision decision--no">
+                    <ui:Label text="DENEGAR" class="decision-texto" picking-mode="Ignore" />
+                    <ui:Label text="D" class="decision-tecla" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="b-detener" class="decision decision--detener oculto">
+                    <ui:Label text="DETENER" class="decision-texto" picking-mode="Ignore" />
+                    <ui:Label text="G" class="decision-tecla" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+
+            <!-- Cartel del modo inspeccion -->
+            <ui:VisualElement class="fila-inspeccion" picking-mode="Ignore">
+                <ui:Label name="cartel-inspeccion" text="MODO INSPECCIÓN · Toca cualquier dato para revisarlo" class="cartel-inspeccion" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <!-- ================= Puesto del escaner de equipaje (rayos X) ================= -->
+            <ui:VisualElement name="escaner" class="escaner oculto">
+                <ui:VisualElement class="esc-monitor">
+                    <ui:VisualElement class="esc-cabecera" picking-mode="Ignore">
+                        <ui:Label text="RX-2 · ESCÁNER DE EQUIPAJE" class="esc-titulo" picking-mode="Ignore" />
+                        <ui:Label name="esc-bulto-nombre" text="BULTO" class="esc-bulto-nombre" picking-mode="Ignore" />
+                        <ui:Label name="esc-estado" text="ESCANEANDO..." class="esc-estado" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="esc-cuerpo">
+                        <!-- Imagen de rayos X -->
+                        <ui:VisualElement name="esc-pantalla" class="esc-pantalla">
+                            <ui:VisualElement name="esc-imagen" class="esc-imagen">
+                                <ui:VisualElement name="esc-placa" class="esc-capa esc-placa" picking-mode="Ignore" />
+                                <ui:VisualElement name="esc-objetos" class="esc-capa" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="esc-reticula" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <!-- Columna de la derecha: prohibido hoy, leyenda y filtros -->
+                        <ui:VisualElement class="esc-lado">
+                            <ui:Label text="PROHIBIDO" class="esc-lado-titulo" picking-mode="Ignore" />
+                            <ui:Label name="esc-prohibidos" text="Armas de fuego" class="esc-prohibidos" picking-mode="Ignore" />
+                            <ui:Label text="COLORES" class="esc-lado-titulo" picking-mode="Ignore" />
+                            <ui:VisualElement name="esc-colores" class="esc-colores" picking-mode="Ignore">
+                            <ui:VisualElement class="esc-leyenda" picking-mode="Ignore">
+                                <ui:VisualElement class="esc-muestra rx--organico" picking-mode="Ignore" /><ui:Label text="Orgánico (ropa, papel, comida...)" class="esc-leyenda-texto" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="esc-leyenda" picking-mode="Ignore">
+                                <ui:VisualElement class="esc-muestra rx--plastico" picking-mode="Ignore" /><ui:Label text="Plástico" class="esc-leyenda-texto" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="esc-leyenda" picking-mode="Ignore">
+                                <ui:VisualElement class="esc-muestra rx--metal" picking-mode="Ignore" /><ui:Label text="Metal" class="esc-leyenda-texto" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="esc-leyenda" picking-mode="Ignore">
+                                <ui:VisualElement class="esc-muestra rx--oscuro" picking-mode="Ignore" /><ui:Label text="Metal muy denso (¡ojo! armas)" class="esc-leyenda-texto" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="esc-leyenda" picking-mode="Ignore">
+                                <ui:VisualElement class="esc-muestra esc-muestra--droga" picking-mode="Ignore" /><ui:Label text="Orgánico muy denso (¡ojo! drogas)" class="esc-leyenda-texto" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:Label text="FILTROS" class="esc-lado-titulo" picking-mode="Ignore" />
+                            <ui:VisualElement class="esc-filtros">
+                                <ui:Button name="esc-f-color" text="COLOR 1" class="esc-filtro esc-filtro--on" />
+                                <ui:Button name="esc-f-metal" text="METAL 2" class="esc-filtro" />
+                                <ui:Button name="esc-f-org" text="ORGÁN. 3" class="esc-filtro" />
+                                <ui:Button name="esc-f-bn" text="B/N 4" class="esc-filtro" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label name="esc-pista" text="Toca un objeto para marcarlo." class="esc-pista" picking-mode="Ignore" />
+                    <ui:VisualElement class="esc-botones">
+                        <ui:Button name="esc-pasar" class="decision decision--si esc-decision">
+                            <ui:Label text="DEJAR PASAR" class="decision-texto" picking-mode="Ignore" />
+                            <ui:Label text="A" class="decision-tecla" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button name="esc-registrar" class="decision decision--no esc-decision">
+                            <ui:Label text="REGISTRAR" class="decision-texto" picking-mode="Ignore" />
+                            <ui:Label text="R" class="decision-tecla" picking-mode="Ignore" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Tutorial (encima de todo: tambien sale sobre el escaner) -->
+            <ui:VisualElement name="tutorial" class="tutorial oculto">
+                <ui:Label name="tuto-paso" text="TUTORIAL · 1/5" class="tuto-paso" />
+                <ui:Label name="tuto-texto" text="" class="tuto-texto" />
+                <ui:VisualElement class="tuto-botones">
+                    <ui:Button name="b-tuto-saltar" text="Saltar tutorial" class="tuto-boton" />
+                    <ui:Button name="b-tuto-sig" text="SIGUIENTE ›" class="tuto-boton tuto-boton--sig" />
+                </ui:VisualElement>
+                <ui:Label text="(o pulsa Intro)" class="tuto-pista" />
+            </ui:VisualElement>
+
+            <!-- Aviso de acierto / error -->
+            <ui:Label name="aviso" text="" class="aviso" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- ================= Animacion de entrada (bandas de cine) ================= -->
+        <ui:VisualElement name="cine" class="cine oculto" picking-mode="Ignore">
+            <ui:VisualElement class="cine-banda cine-banda--arriba" picking-mode="Ignore" />
+            <ui:VisualElement class="cine-centro" picking-mode="Ignore">
+                <ui:Label name="cine-hora" text="05:58" class="cine-hora" picking-mode="Ignore" />
+                <ui:Label name="cine-titulo" text="AEROPUERTO INTERNACIONAL" class="cine-titulo" picking-mode="Ignore" />
+                <ui:Label name="cine-sub" text="Control de seguridad · Terminal A" class="cine-sub" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="cine-banda cine-banda--abajo" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- ================= Tarjeta del dia ================= -->
+        <ui:VisualElement name="dia" class="capa capa--movil oculto">
+            <ui:VisualElement class="movil modal modal--dia">
+                <ui:VisualElement class="movil-barra" picking-mode="Ignore">
+                    <ui:Label text="06:00" class="movil-hora" picking-mode="Ignore" />
+                    <ui:VisualElement class="movil-notch" picking-mode="Ignore" />
+                    <ui:Label text="87%" class="movil-bateria" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:ScrollView class="movil-pantalla" mode="Vertical" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
+                <ui:Label text="NUEVO TURNO" class="modal-etiqueta" />
+                <ui:Label name="dia-num" text="DÍA 1" class="modal-titulo" />
+                <ui:Label name="dia-fecha" text="Miércoles 25/11/2026" class="modal-sub" />
+                <ui:Label name="dia-turno" text="TURNO DE MAÑANA · 06:00 – 10:00" class="dia-turno" />
+                <ui:VisualElement name="carta" class="carta">
+                    <ui:Label name="carta-de" text="Lucía, tu hija" class="carta-de" />
+                    <ui:Label name="carta-texto" text="" class="carta-texto" />
+                </ui:VisualElement>
+                <ui:VisualElement class="separador" />
+                <ui:VisualElement name="dia-normas" class="dia-normas" />
+                <ui:Label name="dia-consejo" text="Consejo: pulsa INSPECCIONAR (Espacio) y toca un dato para revisarlo. Si está mal, se marca en rojo." class="dia-consejo" />
+                <ui:Button name="b-empezar-dia" text="ABRIR LA VENTANILLA" class="boton boton--principal" />
+                </ui:ScrollView>
+                <ui:VisualElement class="movil-dedo movil-dedo--1" picking-mode="Ignore" />
+                <ui:VisualElement class="movil-dedo movil-dedo--2" picking-mode="Ignore" />
+                <ui:VisualElement class="movil-dedo movil-dedo--3" picking-mode="Ignore" />
+                <ui:VisualElement class="movil-pulgar" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ================= Resumen del dia ================= -->
+        <ui:VisualElement name="resumen" class="capa capa--movil oculto">
+            <ui:VisualElement class="movil modal">
+                <ui:VisualElement class="movil-barra" picking-mode="Ignore">
+                    <ui:Label text="06:00" class="movil-hora" picking-mode="Ignore" />
+                    <ui:VisualElement class="movil-notch" picking-mode="Ignore" />
+                    <ui:Label text="87%" class="movil-bateria" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:ScrollView class="movil-pantalla" mode="Vertical" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
+                <ui:Label text="FIN DEL TURNO" class="modal-etiqueta" />
+                <ui:Label name="resumen-titulo" text="DÍA 1 COMPLETADO" class="modal-titulo" />
+                <ui:VisualElement class="separador" />
+                <ui:VisualElement class="stats">
+                    <ui:VisualElement class="stat">
+                        <ui:Label name="r-bien" text="5" class="stat-num stat-num--bien" />
+                        <ui:Label text="ACIERTOS" class="stat-texto" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stat">
+                        <ui:Label name="r-mal" text="2" class="stat-num stat-num--mal" />
+                        <ui:Label text="ERRORES HOY" class="stat-texto" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stat">
+                        <ui:Label name="r-imp" text="0" class="stat-num" />
+                        <ui:Label text="DETENIDOS" class="stat-texto" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="cuentas">
+                    <ui:Label text="CUENTAS DEL DÍA" class="cuentas-titulo" />
+                    <ui:VisualElement name="r-cuentas" class="cuentas-lista" />
+                    <ui:VisualElement class="cuentas-total">
+                        <ui:Label text="AHORROS" class="cuentas-total-texto" />
+                        <ui:Label name="r-ahorros" text="20 €" class="cuentas-total-num" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label name="resumen-texto" text="" class="modal-texto" />
+                <ui:Button name="b-siguiente" text="SIGUIENTE DÍA" class="boton boton--principal" />
+                </ui:ScrollView>
+                <ui:VisualElement class="movil-dedo movil-dedo--1" picking-mode="Ignore" />
+                <ui:VisualElement class="movil-dedo movil-dedo--2" picking-mode="Ignore" />
+                <ui:VisualElement class="movil-dedo movil-dedo--3" picking-mode="Ignore" />
+                <ui:VisualElement class="movil-pulgar" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ================= Final ================= -->
+        <ui:VisualElement name="final" class="capa capa--oscura oculto">
+            <ui:VisualElement name="final-caja" class="modal">
+                <ui:Label name="final-etiqueta" text="EXPEDIENTE" class="modal-etiqueta" />
+                <ui:Label name="final-titulo" text="DESPEDIDO" class="modal-titulo" />
+                <ui:VisualElement class="separador" />
+                <ui:Label name="final-texto" text="" class="modal-texto" />
+                <ui:Button name="b-seguir" text="SEGUIR TRABAJANDO (MODO INFINITO)" class="boton boton--principal oculto" />
+                <ui:Button name="b-reintentar" text="VOLVER A EMPEZAR" class="boton boton--principal" />
+                <ui:Button name="b-salir-final" text="SALIR" class="boton" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ================= Pausa ================= -->
+        <!-- ================= Fin del tutorial ================= -->
+        <ui:VisualElement name="fin-tutorial" class="capa capa--movil capa--oscura oculto">
+            <ui:VisualElement class="movil modal modal--pausa">
+                <ui:VisualElement class="movil-barra" picking-mode="Ignore">
+                    <ui:Label text="06:00" class="movil-hora" picking-mode="Ignore" />
+                    <ui:VisualElement class="movil-notch" picking-mode="Ignore" />
+                    <ui:Label text="87%" class="movil-bateria" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:ScrollView class="movil-pantalla" mode="Vertical" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
+                <ui:Label text="TUTORIAL" class="modal-etiqueta" />
+                <ui:Label text="Tutorial terminado" class="modal-titulo" />
+                <ui:VisualElement class="separador" />
+                <ui:Label text="Has practicado con 3 pasajeros: ya sabes revisar los papeles en la ventanilla y el equipaje en el escáner. ¿Empezamos el turno de verdad?" class="fin-tuto-texto" />
+                <ui:Button name="b-tuto-empezar" text="EMPEZAR TURNO" class="boton boton--principal boton--grande" />
+                <ui:Button name="b-tuto-repetir" text="REPETIR TUTORIAL" class="boton boton--tutorial" />
+                <ui:Button name="b-tuto-menu" text="SALIR AL MENÚ" class="boton" />
+                </ui:ScrollView>
+                <ui:VisualElement class="movil-dedo movil-dedo--1" picking-mode="Ignore" />
+                <ui:VisualElement class="movil-dedo movil-dedo--2" picking-mode="Ignore" />
+                <ui:VisualElement class="movil-dedo movil-dedo--3" picking-mode="Ignore" />
+                <ui:VisualElement class="movil-pulgar" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="pausa" class="capa capa--movil capa--oscura oculto">
+            <ui:VisualElement class="movil modal modal--pausa">
+                <ui:VisualElement class="movil-barra" picking-mode="Ignore">
+                    <ui:Label text="06:00" class="movil-hora" picking-mode="Ignore" />
+                    <ui:VisualElement class="movil-notch" picking-mode="Ignore" />
+                    <ui:Label text="87%" class="movil-bateria" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:ScrollView class="movil-pantalla" mode="Vertical" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
+                <!-- Vista 1: menu de pausa -->
+                <ui:VisualElement name="pausa-menu" class="pc-vista">
+                <ui:Label text="EN PAUSA" class="modal-etiqueta" />
+                <ui:Label text="Descanso" class="modal-titulo" />
+                <ui:VisualElement class="separador" />
+                <ui:Button name="b-continuar" text="CONTINUAR" class="boton boton--principal" />
+                <ui:VisualElement class="ajuste">
+                    <ui:Label text="VOLUMEN" class="ajuste-texto" />
+                    <ui:Slider name="volumen" low-value="0" high-value="100" value="80" class="ajuste-slider" />
+                </ui:VisualElement>
+                <ui:Button name="b-controles" text="CONTROLES" class="boton boton--tutorial" />
+                <ui:Button name="b-opciones-pausa" text="OPCIONES" class="boton" />
+                <ui:Button name="b-reiniciar" text="REINICIAR PARTIDA" class="boton" />
+                <ui:Button name="b-salir-pausa" text="SALIR DEL JUEGO" class="boton boton--peligro" />
+                </ui:VisualElement>
+                <!-- Vista 2: controles (como en el movil de Schedule) -->
+                <ui:VisualElement name="pausa-controles" class="pc-vista oculto">
+                    <ui:VisualElement class="pc-cabecera">
+                        <ui:Button name="b-controles-atras" text="‹" class="pc-atras" />
+                        <ui:Label text="Controles" class="pc-titulo" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="pc-lista">
+                        <ui:VisualElement class="pc-fila"><ui:Label text="A" class="pc-tecla" /><ui:Label text="Aprobar al pasajero" class="pc-desc" /></ui:VisualElement>
+                        <ui:VisualElement class="pc-fila"><ui:Label text="D" class="pc-tecla" /><ui:Label text="Denegar al pasajero" class="pc-desc" /></ui:VisualElement>
+                        <ui:VisualElement class="pc-fila"><ui:Label text="Espacio" class="pc-tecla" /><ui:Label text="Modo inspección: toca un dato para revisarlo" class="pc-desc" /></ui:VisualElement>
+                        <ui:VisualElement class="pc-fila"><ui:Label text="G" class="pc-tecla" /><ui:Label text="Detener (desde el día 3)" class="pc-desc" /></ui:VisualElement>
+                        <ui:VisualElement class="pc-fila"><ui:Label text="Q" class="pc-tecla" /><ui:Label text="Preguntar al pasajero" class="pc-desc" /></ui:VisualElement>
+                        <ui:VisualElement class="pc-fila"><ui:Label text="1 / 2 / 3" class="pc-tecla" /><ui:Label text="Elegir la pregunta" class="pc-desc" /></ui:VisualElement>
+                        <ui:VisualElement class="pc-fila"><ui:Label text="R" class="pc-tecla" /><ui:Label text="Escáner: registrar la maleta" class="pc-desc" /></ui:VisualElement>
+                        <ui:VisualElement class="pc-fila"><ui:Label text="A / Intro" class="pc-tecla" /><ui:Label text="Escáner: dejar pasar" class="pc-desc" /></ui:VisualElement>
+                        <ui:VisualElement class="pc-fila"><ui:Label text="1 2 3 4" class="pc-tecla" /><ui:Label text="Escáner: filtros de imagen" class="pc-desc" /></ui:VisualElement>
+                        <ui:VisualElement class="pc-fila"><ui:Label text="Intro" class="pc-tecla" /><ui:Label text="Siguiente paso del tutorial" class="pc-desc" /></ui:VisualElement>
+                        <ui:VisualElement class="pc-fila"><ui:Label text="Ratón" class="pc-tecla" /><ui:Label text="Mirar y pulsar botones" class="pc-desc" /></ui:VisualElement>
+                        <ui:VisualElement class="pc-fila"><ui:Label text="Esc" class="pc-tecla" /><ui:Label text="Pausa" class="pc-desc" /></ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                    <ui:VisualElement name="pausa-opciones" class="pc-vista oculto" />
+                </ui:ScrollView>
+                <ui:VisualElement class="movil-dedo movil-dedo--1" picking-mode="Ignore" />
+                <ui:VisualElement class="movil-dedo movil-dedo--2" picking-mode="Ignore" />
+                <ui:VisualElement class="movil-dedo movil-dedo--3" picking-mode="Ignore" />
+                <ui:VisualElement class="movil-pulgar" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ================= Pantalla de inicio ================= -->
+        <ui:VisualElement name="inicio" class="inicio">
+            <ui:VisualElement class="inicio-panel">
+                <ui:VisualElement class="inicio-franja" />
+                <ui:Label text="AEROPUERTO INTERNACIONAL · TERMINAL A" class="inicio-etiqueta" />
+                <ui:Label text="CONTROL" class="inicio-titulo" />
+                <ui:Label text="DE AEROPUERTO" class="inicio-titulo inicio-titulo--2" />
+                <ui:Label text="Revisa los papeles de cada pasajero a traves del cristal. Deja pasar solo a quien cumpla las normas, detén a los impostores y llega a fin de mes. Cinco días, tres errores y estás despedido." class="inicio-texto" />
+                <ui:Button name="b-continuar-partida" text="CONTINUAR" class="boton boton--principal boton--grande oculto" />
+                <ui:Button name="b-jugar" text="EMPEZAR TURNO" class="boton boton--principal boton--grande" />
+                <ui:Button name="b-tutorial" text="TUTORIAL" class="boton boton--tutorial" />
+                <ui:VisualElement class="idiomas">
+                    <ui:Button name="b-opciones" text="OPCIONES" class="boton boton--idioma" />
+                    <ui:Button name="b-logros" text="LOGROS" class="boton boton--idioma" />
+                    <ui:Button name="b-creditos" text="CRÉDITOS" class="boton boton--idioma" />
+                </ui:VisualElement>
+                <ui:Button name="b-salir-inicio" text="SALIR" class="boton" />
+                <!-- Idioma (al cambiarlo se vuelve a cargar todo traducido) -->
+                <ui:VisualElement name="idiomas" class="idiomas">
+                    <ui:Button name="b-idioma-0" text="ESPAÑOL" class="boton boton--idioma" />
+                    <ui:Button name="b-idioma-1" text="EUSKARA" class="boton boton--idioma" />
+                    <ui:Button name="b-idioma-2" text="ENGLISH" class="boton boton--idioma" />
+                    <ui:Button name="b-idioma-3" text="ARABIC" class="boton boton--idioma" />
+                </ui:VisualElement>
+                <ui:Label text="A Aprobar · D Denegar · Espacio Inspeccionar · Esc Pausa" class="inicio-ayuda" />
+                <ui:Label name="record" text="" class="inicio-record oculto" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ================= Movil de la pantalla de inicio: opciones, logros y creditos ================= -->
+        <ui:VisualElement name="extra" class="capa capa--movil capa--oscura oculto">
+            <ui:VisualElement class="movil modal modal--pausa">
+                <ui:VisualElement class="movil-barra" picking-mode="Ignore">
+                    <ui:Label text="06:00" class="movil-hora" picking-mode="Ignore" />
+                    <ui:VisualElement class="movil-notch" picking-mode="Ignore" />
+                    <ui:Label text="87%" class="movil-bateria" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:ScrollView name="extra-pantalla" class="movil-pantalla" mode="Vertical" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
+                    <ui:VisualElement name="extra-contenido" class="pc-vista" />
+                </ui:ScrollView>
+                <ui:VisualElement class="movil-dedo movil-dedo--1" picking-mode="Ignore" />
+                <ui:VisualElement class="movil-dedo movil-dedo--2" picking-mode="Ignore" />
+                <ui:VisualElement class="movil-dedo movil-dedo--3" picking-mode="Ignore" />
+                <ui:VisualElement class="movil-pulgar" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Fundido a negro -->
+        <ui:VisualElement name="negro" class="negro" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

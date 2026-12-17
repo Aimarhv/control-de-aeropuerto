@@ -1,0 +1,59 @@
+# ===== Unity =====
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+
+# Juego compilado y autoextraible (van en las Releases de GitHub)
+/Control de Aeropuerto/
+/Control de Aeropuerto.exe
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+*_BurstDebugInformation_DoNotShip/
+
+# Personajes y animaciones de Mixamo (pesan ~1,7 GB y su licencia no permite compartirlos sueltos).
+# Ver "Personajes de Mixamo" en el README.
+/Assets/Modelos/Personajes/
+/Assets/Modelos/Personajes.meta
+/Assets/Modelos/Personal/
+/Assets/Modelos/Personal.meta
+/Assets/Modelos/Texturas/
+/Assets/Modelos/Texturas.meta
+/Assets/Modelos/Animaciones/
+/Assets/Modelos/Animaciones.meta
+
+# Carpetas de trabajo locales
+/Steam/
+/Fotos/
+/_sobrantes/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Varios
+*.apk
+*.aab
+*.unitypackage
+crashlytics-build.properties
+.DS_Store
+Thumbs.db
